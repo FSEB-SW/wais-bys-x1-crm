@@ -1,0 +1,20 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Resultados de teste
+test-results/
+playwright-report/
+capturas/
+
+# Segredos nunca entram no repositório
+.env
+.env.*
+
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log
