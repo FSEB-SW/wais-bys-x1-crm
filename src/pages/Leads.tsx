@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useData } from '../data/store.ts';
 import { STAGES, type Lead, type Stage } from '../data/types.ts';
 import { useI18n } from '../i18n.tsx';
-import { STAGE_BADGE, agentKey, daysSince, stageKey } from '../labels.ts';
+import { STAGE_BADGE, agentKey, daysSince, daysWithoutCallBack, stageKey } from '../labels.ts';
 import { useWho } from '../whoami.ts';
 
 export function LastContact({ lead }: { lead: Lead }) {
@@ -12,6 +12,17 @@ export function LastContact({ lead }: { lead: Lead }) {
   if (days <= 0) return <>{t('time.today')}</>;
   if (days === 1) return <>{t('time.yesterday')}</>;
   return <>{t('time.daysAgo', { n: days })}</>;
+}
+
+export function NoCallBack({ lead }: { lead: Lead }) {
+  const { t } = useI18n();
+  const days = daysWithoutCallBack(lead);
+  if (days === null) return null;
+  return (
+    <span className="fesb-selo fesb-selo-erro crm-sem-retorno" data-testid="no-call-back">
+      {t('leads.noCallBack', { n: days })}
+    </span>
+  );
 }
 
 export function Leads() {
@@ -34,7 +45,10 @@ export function Leads() {
       <div className="crm-titulo-linha">
         <div>
           <h1 className="wais-titulo-2">{t('leads.title')}</h1>
-          <p className="crm-subtitulo">{t('leads.subtitle', { n: leads.length })}</p>
+          <p className="crm-subtitulo">
+            {t('leads.subtitle', { n: leads.length })} ·{' '}
+            <strong>{t('leads.noCallBackCount', { n: leads.filter((l) => daysWithoutCallBack(l) !== null).length })}</strong>
+          </p>
         </div>
         <a className="fesb-btn wais-btn-destaque" href="#/leads/new" data-testid="new-lead">
           {t('leads.new')}
@@ -96,6 +110,7 @@ export function Leads() {
                 <td>{lead.propertyId ?? '-'}</td>
                 <td>
                   <LastContact lead={lead} />
+                  <NoCallBack lead={lead} />
                 </td>
               </tr>
             ))}
