@@ -43,3 +43,27 @@ body { min-height: 100vh; }
 .crm-form-acoes { display: flex; gap: var(--espaco-3); }
 @media (max-width: 720px) { .crm-form { grid-template-columns: 1fr; } }
 input.fesb-campo, select.fesb-campo { height: 40px; }
+
+.crm-voltar { display: inline-block; margin-bottom: var(--espaco-3); font-size: var(--texto-sm); color: var(--cor-texto-apoio); text-decoration: none; }
+.crm-voltar:hover { color: var(--cor-texto); }
+.crm-detalhe { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--espaco-5); align-items: start; }
+.crm-coluna { display: grid; gap: var(--espaco-5); }
+.crm-coluna .fesb-card-titulo { margin-top: 0; }
+.crm-dados { display: grid; grid-template-columns: max-content 1fr; gap: var(--espaco-2) var(--espaco-5); margin: 0 0 var(--espaco-5); }
+.crm-dados dt { font-size: var(--texto-sm); color: var(--cor-texto-apoio); }
+.crm-dados dd { margin: 0; font-weight: var(--texto-peso-medio); }
+.crm-linha-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: flex-end; }
+.crm-linha-acoes .crm-campo { flex: 1 1 200px; }
+.crm-linha-acoes .fesb-btn { height: 40px; }
+.crm-notas { list-style: none; margin: 0 0 var(--espaco-4); padding: 0; display: grid; gap: var(--espaco-3); }
+.crm-notas li { display: grid; gap: var(--espaco-1); padding-left: var(--espaco-3); border-left: var(--borda-destaque); }
+.crm-nota-quando { font-size: var(--texto-xs); color: var(--cor-texto-apoio); }
+.crm-nota-form { display: grid; gap: var(--espaco-3); justify-items: start; }
+.crm-imovel-resumo { display: grid; gap: var(--espaco-1); justify-items: start; }
+.crm-lembretes-lista { list-style: none; margin: 0 0 var(--espaco-4); padding: 0; display: grid; gap: var(--espaco-2); }
+.crm-lembretes-lista label { display: flex; gap: var(--espaco-2); align-items: center; cursor: pointer; }
+.crm-lembretes-lista input, .crm-lembrete input[type='checkbox'] { accent-color: var(--cor-acao); width: 18px; height: 18px; }
+.crm-feito span { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
+.crm-lembrete-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--espaco-3); align-items: end; }
+.crm-lembrete-form .fesb-btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 960px) { .crm-detalhe { grid-template-columns: 1fr; } }
