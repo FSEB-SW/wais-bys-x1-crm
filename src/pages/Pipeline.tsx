@@ -2,7 +2,7 @@ import { useData } from '../data/store.ts';
 import { STAGES } from '../data/types.ts';
 import { useI18n } from '../i18n.tsx';
 import { agentKey, stageKey } from '../labels.ts';
-import { LastContact } from './Leads.tsx';
+import { LastContact, NoCallBack } from './Leads.tsx';
 
 export function Pipeline() {
   const { t } = useI18n();
@@ -42,6 +42,7 @@ export function Pipeline() {
                   <span className="crm-funil-meta">
                     {t('col.lastContact')}: <LastContact lead={lead} />
                   </span>
+                  <NoCallBack lead={lead} />
                 </a>
               ))}
             </div>

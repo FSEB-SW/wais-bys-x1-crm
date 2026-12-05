@@ -119,3 +119,7 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
   background: var(--cor-texto-sobre-destaque); color: var(--cor-destaque);
   font-weight: var(--texto-peso-display); font-size: var(--texto-sm);
 }
+
+/* Lead sem retorno no prazo: selo de erro, para a Amanda cobrar primeiro. */
+.crm-sem-retorno { margin-left: var(--espaco-2); white-space: nowrap; }
+.crm-funil-card .crm-sem-retorno { margin-left: 0; justify-self: start; }
