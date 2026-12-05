@@ -1,3 +1,4 @@
+import { resetData } from '../data/store.ts';
 import { useI18n } from '../i18n.tsx';
 
 export function Footer() {
@@ -7,6 +8,9 @@ export function Footer() {
       <div className="wais-container crm-rodape-interno">
         <strong>{t('footer.brand')}</strong>
         <span>{t('footer.fictional')}</span>
+        <button type="button" className="fesb-btn fesb-btn-discreto" onClick={resetData}>
+          {t('footer.reset')}
+        </button>
       </div>
     </footer>
   );
