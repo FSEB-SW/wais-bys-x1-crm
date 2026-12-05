@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 async function open(page: Page, lang: 'en' | 'pt', path = '') {
-  await page.addInitScript((l) => localStorage.setItem('crm-amanda:lang', l), lang);
+  await page.addInitScript((l) => localStorage.setItem('wais-x1-crm:lang', l), lang);
   await page.goto(`/#/${path}`);
 }
 
