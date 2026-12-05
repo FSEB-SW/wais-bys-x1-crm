@@ -96,11 +96,11 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-lembretes { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .crm-lembretes .crm-funil-titulo { margin-bottom: var(--espaco-4); }
 .crm-lembrete {
-  display: grid; grid-template-columns: 18px 130px 96px 1fr auto; gap: var(--espaco-3); align-items: center;
+  display: grid; grid-template-columns: 18px 160px 96px 1fr auto; gap: var(--espaco-3); align-items: center;
   padding-block: var(--espaco-2); border-bottom: var(--borda-fina);
 }
 .crm-lembrete:last-child { border-bottom: 0; }
-.crm-lembrete-quando { font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); }
+.crm-lembrete-quando { font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); white-space: nowrap; }
 .crm-lembrete .fesb-selo { justify-self: start; }
 .crm-feito .crm-link-forte, .crm-feito .crm-lembrete-quando { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
 @media (max-width: 960px) { .crm-lembretes { grid-template-columns: 1fr; } }
