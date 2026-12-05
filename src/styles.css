@@ -1,0 +1,23 @@
+/* Layout do CRM. Só tokens semânticos do design system: nenhuma cor solta aqui. */
+
+html, body { margin: 0; }
+body { min-height: 100vh; }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+.crm-principal { flex: 1; padding-block: var(--espaco-6) var(--espaco-8); }
+
+.crm-cabecalho-ferramentas { display: flex; align-items: center; gap: var(--espaco-4); }
+.crm-idioma { display: flex; gap: var(--espaco-1); }
+.crm-idioma .fesb-btn { padding: var(--espaco-1) var(--espaco-2); }
+.crm-idioma .fesb-btn[aria-pressed='true'] { background: var(--cor-acao-suave); color: var(--cor-texto); }
+
+.crm-titulo-linha {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--espaco-4); margin-bottom: var(--espaco-5);
+}
+.crm-titulo-linha .wais-titulo-2 { margin-bottom: var(--espaco-1); }
+.crm-subtitulo { margin: 0; color: var(--cor-texto-apoio); }
+
+.crm-rodape { padding-block: var(--espaco-5); font-size: var(--texto-sm); }
+.crm-rodape-interno { display: flex; flex-wrap: wrap; gap: var(--espaco-4); align-items: center; justify-content: space-between; }
+.crm-rodape-interno span { color: var(--cor-texto-apoio); }
