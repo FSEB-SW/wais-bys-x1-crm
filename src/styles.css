@@ -105,3 +105,7 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-feito .crm-link-forte, .crm-feito .crm-lembrete-quando { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
 @media (max-width: 960px) { .crm-lembretes { grid-template-columns: 1fr; } }
 .crm-lembretes .crm-lembretes-lista { margin-bottom: 0; }
+
+.crm-eu-sou { display: flex; align-items: center; gap: var(--espaco-2); font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); color: var(--cor-texto-apoio); }
+.crm-eu-sou select.fesb-campo { width: auto; height: 36px; padding-block: 0; }
+.crm-voce { margin-left: var(--espaco-2); }

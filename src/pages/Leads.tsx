@@ -3,6 +3,7 @@ import { useData } from '../data/store.ts';
 import { STAGES, type Lead, type Stage } from '../data/types.ts';
 import { useI18n } from '../i18n.tsx';
 import { STAGE_BADGE, agentKey, daysSince, stageKey } from '../labels.ts';
+import { useWho } from '../whoami.ts';
 
 export function LastContact({ lead }: { lead: Lead }) {
   const { t } = useI18n();
@@ -16,6 +17,7 @@ export function LastContact({ lead }: { lead: Lead }) {
 export function Leads() {
   const { t } = useI18n();
   const { leads } = useData();
+  const who = useWho();
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState<Stage | ''>('');
 
@@ -87,7 +89,10 @@ export function Leads() {
                 <td>
                   <span className={STAGE_BADGE[lead.stage]}>{t(stageKey(lead.stage))}</span>
                 </td>
-                <td>{t(agentKey(lead.agentId))}</td>
+                <td>
+                  {t(agentKey(lead.agentId))}
+                  {lead.agentId === who && <span className="fesb-selo fesb-selo-acao crm-voce">{t('whoami.you')}</span>}
+                </td>
                 <td>{lead.propertyId ?? '-'}</td>
                 <td>
                   <LastContact lead={lead} />
