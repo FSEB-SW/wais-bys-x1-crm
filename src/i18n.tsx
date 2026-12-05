@@ -234,7 +234,7 @@ type I18n = {
 };
 
 const I18nContext = createContext<I18n | null>(null);
-const STORAGE_KEY = 'crm-amanda:lang';
+const STORAGE_KEY = 'wais-x1-crm:lang';
 
 function initialLang(): Lang {
   const saved = localStorage.getItem(STORAGE_KEY);

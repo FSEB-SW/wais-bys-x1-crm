@@ -7,7 +7,7 @@ import type { Data, Lead, Reminder, Stage } from './types.ts';
  * e nada é enviado a servidor nenhum.
  */
 
-const STORAGE_KEY = 'crm-amanda:data:v1';
+const STORAGE_KEY = 'wais-x1-crm:data:v1';
 
 function load(): Data {
   const raw = localStorage.getItem(STORAGE_KEY);

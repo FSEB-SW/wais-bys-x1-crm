@@ -9,7 +9,7 @@ import { AGENTS, type AgentId } from './data/types.ts';
 export type Who = AgentId | 'amanda' | 'boss';
 export const WHO_OPTIONS: Who[] = ['amanda', 'boss', ...AGENTS];
 
-const STORAGE_KEY = 'crm-amanda:whoami';
+const STORAGE_KEY = 'wais-x1-crm:whoami';
 const listeners = new Set<() => void>();
 
 function read(): Who {
