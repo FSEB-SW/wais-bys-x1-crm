@@ -63,7 +63,7 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-lembretes-lista { list-style: none; margin: 0 0 var(--espaco-4); padding: 0; display: grid; gap: var(--espaco-2); }
 .crm-lembretes-lista label { display: flex; gap: var(--espaco-2); align-items: center; cursor: pointer; }
 .crm-lembretes-lista input, .crm-lembrete input[type='checkbox'] { accent-color: var(--cor-acao); width: 18px; height: 18px; }
-.crm-feito span { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
+.crm-feito > label > span { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
 .crm-lembrete-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--espaco-3); align-items: end; }
 .crm-lembrete-form .fesb-btn { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 960px) { .crm-detalhe { grid-template-columns: 1fr; } }
@@ -92,3 +92,16 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-imovel-codigo { font-size: var(--texto-xs); font-weight: var(--texto-peso-forte); letter-spacing: var(--texto-espacamento-rotulo); color: var(--cor-texto-apoio); }
 .crm-imovel-preco { font-size: var(--texto-xl); font-weight: var(--texto-peso-titulo); }
 .crm-imovel-bairro { color: var(--cor-texto-apoio); }
+
+.crm-lembretes { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.crm-lembretes .crm-funil-titulo { margin-bottom: var(--espaco-4); }
+.crm-lembrete {
+  display: grid; grid-template-columns: 18px 130px 96px 1fr auto; gap: var(--espaco-3); align-items: center;
+  padding-block: var(--espaco-2); border-bottom: var(--borda-fina);
+}
+.crm-lembrete:last-child { border-bottom: 0; }
+.crm-lembrete-quando { font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); }
+.crm-lembrete .fesb-selo { justify-self: start; }
+.crm-feito .crm-link-forte, .crm-feito .crm-lembrete-quando { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
+@media (max-width: 960px) { .crm-lembretes { grid-template-columns: 1fr; } }
+.crm-lembretes .crm-lembretes-lista { margin-bottom: 0; }
