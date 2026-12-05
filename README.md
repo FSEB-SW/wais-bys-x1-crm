@@ -34,6 +34,22 @@ This is the version that "works on my laptop". It runs on one computer, and that
 2. **Where it runs**: a server, so the agents open it on their phones.
 3. **Who gets in**: a real login, so each agent sees only her own leads. Today, the "I am" menu is just a menu: anyone picks anyone, and everyone sees everything.
 
+## Course and videos
+
+This repository is the running example of the Win the AI Shift course and channel. Each lesson that changes the CRM gets a tag here, frozen after the lesson is reviewed, so you can compare one step with the next.
+
+| # | Tag | Lesson | What the CRM gets | Status |
+|---|---|---|---|---|
+| 1 | `m1-a4` | M1.4 · Run Amanda's CRM on your computer | v0, this version | Draft (`rascunho-m1-a4`) |
+| 2 | `m1-a6` | M1.5 and M1.6 · One page before any code | Spec and project memory | Coming |
+| 3 | `m2-*` | M2 · Wall 1: keep your code safe | GitHub, branches, pull requests | Coming |
+| 4 | `m3-*` | M3 · The AI that doesn't forget | Structured memory, pipeline by PR | Coming |
+| 5 | `m4-*` | M4 · Wall 2: put it on a server | Test and live versions, roll back | Coming |
+| 6 | `m5-*` | M5 · Wall 3: login and permissions | Each agent sees only her own leads | Coming |
+| 7 | `m6-*` | M6 · Quality you can audit | Tests and automatic review | Coming |
+
+Video 1, "She Built a CRM With Claude Code in a Weekend. Then Hit 3 Walls": [wintheaishift.com/v/v1](https://wintheaishift.com/v/v1) (English) and [wintheaishift.com/pt/v/v1](https://wintheaishift.com/pt/v/v1) (Portuguese), with the free PDF "The 3-wall checklist".
+
 ## License
 
 Code under the [MIT license](LICENSE). The Win the AI Shift name and brand are not covered by it: see [TRADEMARKS.md](TRADEMARKS.md).
