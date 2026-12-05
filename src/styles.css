@@ -1,5 +1,6 @@
 /* Layout do CRM. Só tokens semânticos do design system: nenhuma cor solta aqui. */
 
+*, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 body { min-height: 100vh; }
 #root { min-height: 100vh; display: flex; flex-direction: column; }
@@ -32,3 +33,13 @@ body { min-height: 100vh; }
 .crm-link-forte:hover { text-decoration: underline; }
 .crm-esmaecido { color: var(--cor-texto-esmaecido); }
 .crm-vazio { margin: 0; padding: var(--espaco-5); color: var(--cor-texto-apoio); }
+
+.crm-form-pagina { max-width: 880px; }
+.crm-form-pagina .crm-subtitulo { margin-bottom: var(--espaco-5); }
+.crm-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-4) var(--espaco-5); }
+.crm-campo { display: flex; flex-direction: column; gap: var(--espaco-1); }
+.crm-campo-largo { grid-column: 1 / -1; }
+.crm-erro { font-size: var(--texto-xs); font-weight: var(--texto-peso-forte); color: var(--cor-erro); }
+.crm-form-acoes { display: flex; gap: var(--espaco-3); }
+@media (max-width: 720px) { .crm-form { grid-template-columns: 1fr; } }
+input.fesb-campo, select.fesb-campo { height: 40px; }

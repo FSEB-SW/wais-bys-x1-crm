@@ -1,10 +1,14 @@
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
+import { LeadForm } from './pages/LeadForm.tsx';
 import { Leads } from './pages/Leads.tsx';
 import { useRoute } from './router.ts';
 
 function Page({ route }: { route: string[] }) {
   switch (route[0]) {
+    case 'leads':
+      if (route[1] === 'new') return <LeadForm />;
+      return <Leads />;
     default:
       return <Leads />;
   }
