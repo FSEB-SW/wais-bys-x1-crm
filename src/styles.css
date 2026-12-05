@@ -109,3 +109,13 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-eu-sou { display: flex; align-items: center; gap: var(--espaco-2); font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); color: var(--cor-texto-apoio); }
 .crm-eu-sou select.fesb-campo { width: auto; height: 36px; padding-block: 0; }
 .crm-voce { margin-left: var(--espaco-2); }
+
+/* Aviso de versão didática: faixa amarela com texto grafite (7,7:1), logo abaixo do cabeçalho. */
+.crm-aviso { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.crm-aviso-interno { display: flex; align-items: center; gap: var(--espaco-3); min-height: 44px; font-size: var(--texto-md); }
+.crm-aviso-marca {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: var(--raio-pill);
+  background: var(--cor-texto-sobre-destaque); color: var(--cor-destaque);
+  font-weight: var(--texto-peso-display); font-size: var(--texto-sm);
+}
