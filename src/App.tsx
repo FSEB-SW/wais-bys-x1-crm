@@ -5,6 +5,7 @@ import { LeadForm } from './pages/LeadForm.tsx';
 import { Leads } from './pages/Leads.tsx';
 import { Listings } from './pages/Listings.tsx';
 import { Pipeline } from './pages/Pipeline.tsx';
+import { Reminders } from './pages/Reminders.tsx';
 import { useRoute } from './router.ts';
 
 function Page({ route }: { route: string[] }) {
@@ -15,6 +16,8 @@ function Page({ route }: { route: string[] }) {
       return <Leads />;
     case 'listings':
       return <Listings />;
+    case 'reminders':
+      return <Reminders />;
     default:
       return <Pipeline />;
   }
