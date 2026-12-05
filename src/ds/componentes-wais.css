@@ -1,0 +1,155 @@
+/* Design system do Win the AI Shift 0.1.0: componentes da marca. Cópia; não editar aqui. */
+/* fesb-design-system, marca WAIS v0.1.0 (21/11/2026)
+   Componentes próprios da WAIS, prefixo wais-. Carregar depois de marcas/wais/tokens.css e do
+   componentes.css da raiz, que continua servindo botão, campo, cartão e selo (ADR-0003).
+   Só tokens semânticos: nenhuma cor solta e nenhum token --wais-* lido aqui.
+   Usos reais que justificam a entrada (ADR-0001, regra 4): site wintheaishift.com e área do aluno. */
+
+/* ── Base ─────────────────────────────────────────────────────────────────────── */
+.wais {
+  font-family: var(--texto-fonte);
+  font-size: var(--texto-md);
+  line-height: var(--texto-altura-linha);
+  letter-spacing: var(--texto-espacamento);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+  -webkit-font-smoothing: antialiased;
+}
+.wais a { color: inherit; text-underline-offset: 0.2em; }
+.wais a.fesb-btn { text-decoration: none; }
+.wais :focus-visible { outline: 2px solid var(--cor-foco); outline-offset: 2px; }
+
+.wais-container {
+  width: 100%; max-width: var(--largura-conteudo);
+  margin-inline: auto; padding-inline: var(--espaco-5);
+  box-sizing: border-box;
+}
+.wais-secao { padding-block: var(--espaco-8); }
+.wais-secao-marca { background: var(--cor-superficie-marca); }
+
+/* ── Títulos e texto ──────────────────────────────────────────────────────────── */
+.wais-titulo-display,
+.wais-titulo-1,
+.wais-titulo-2,
+.wais-titulo-3 {
+  margin: 0 0 var(--espaco-4);
+  font-family: var(--texto-fonte);
+  line-height: var(--texto-altura-linha-titulo);
+  letter-spacing: var(--texto-espacamento-titulo);
+  color: var(--cor-texto);
+}
+.wais-titulo-display { font-size: clamp(var(--texto-3xl), 6vw, var(--texto-5xl)); font-weight: var(--texto-peso-display); }
+.wais-titulo-1 { font-size: clamp(var(--texto-2xl), 4.5vw, var(--texto-4xl)); font-weight: var(--texto-peso-display); }
+.wais-titulo-2 { font-size: clamp(var(--texto-xl), 3.5vw, var(--texto-3xl)); font-weight: var(--texto-peso-titulo); }
+.wais-titulo-3 { font-size: var(--texto-2xl); font-weight: var(--texto-peso-titulo); }
+
+.wais-sobretitulo {
+  display: inline-flex; align-items: center; gap: var(--espaco-2);
+  margin-bottom: var(--espaco-3);
+  font-size: var(--texto-xs); font-weight: var(--texto-peso-forte);
+  letter-spacing: var(--texto-espacamento-rotulo); text-transform: uppercase;
+  color: var(--cor-texto-apoio);
+}
+.wais-sobretitulo::before {
+  content: ""; width: var(--espaco-4); height: var(--espaco-1);
+  background: var(--cor-destaque);
+}
+.wais-abertura { max-width: var(--largura-texto); font-size: var(--texto-lg); color: var(--cor-texto-apoio); }
+
+/* Marca-texto: realce amarelo atrás da palavra-chave. O texto continua grafite (7,7:1). */
+.wais-realce {
+  color: var(--cor-texto-sobre-destaque);
+  box-shadow: inset 0 -0.42em 0 var(--cor-destaque);
+}
+.wais-vitrine .wais-realce { color: var(--cor-destaque); box-shadow: none; }
+
+/* ── Botão: variantes sobre o .fesb-btn ───────────────────────────────────────── */
+.wais .fesb-btn { font-weight: var(--texto-peso-forte); border-radius: var(--raio-md); }
+.fesb-btn.wais-btn-destaque {
+  background: var(--cor-destaque); border-color: var(--cor-destaque);
+  color: var(--cor-texto-sobre-destaque);
+}
+.fesb-btn.wais-btn-destaque:hover { background: var(--cor-destaque-hover); border-color: var(--cor-destaque-hover); }
+.fesb-btn.wais-btn-grande { padding: var(--espaco-3) var(--espaco-5); font-size: var(--texto-md); }
+
+/* ── Cabeçalho ────────────────────────────────────────────────────────────────── */
+.wais-cabecalho {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--cor-superficie); border-bottom: var(--borda-fina);
+}
+.wais-cabecalho-interno {
+  display: flex; align-items: center; gap: var(--espaco-5);
+  min-height: 72px; flex-wrap: wrap;
+}
+/* Assinatura provisória em texto até o logo chegar (Rebecca, 29/11). Trocar pelo SVG oficial. */
+.wais-cabecalho-marca {
+  display: inline-flex; align-items: center; gap: var(--espaco-2);
+  font-size: var(--texto-lg); font-weight: var(--texto-peso-display);
+  letter-spacing: var(--texto-espacamento-titulo); text-decoration: none;
+  color: var(--cor-texto);
+}
+.wais-cabecalho-marca::before {
+  content: ""; width: var(--espaco-4); height: var(--espaco-4);
+  border-radius: var(--raio-sm); background: var(--cor-destaque);
+}
+.wais-cabecalho-nav { display: flex; gap: var(--espaco-5); margin-left: auto; }
+.wais-cabecalho-nav a {
+  font-size: var(--texto-sm); font-weight: var(--texto-peso-medio);
+  text-decoration: none; color: var(--cor-texto-apoio);
+  padding-block: var(--espaco-1); border-bottom: 2px solid transparent;
+}
+.wais-cabecalho-nav a:hover { color: var(--cor-texto); }
+.wais-cabecalho-nav a[aria-current="page"] { color: var(--cor-texto); border-bottom-color: var(--cor-destaque); }
+@media (max-width: 720px) {
+  .wais-cabecalho-nav { order: 3; width: 100%; margin-left: 0; padding-bottom: var(--espaco-3); }
+}
+
+/* ── Cartão: variante sobre o .fesb-card ──────────────────────────────────────── */
+.wais .fesb-card { padding: var(--espaco-5); }
+.fesb-card.wais-card-destaque { border-top: var(--borda-destaque); box-shadow: var(--sombra-2); }
+.wais-card-meta {
+  display: flex; gap: var(--espaco-3); align-items: center; margin-top: var(--espaco-4);
+  font-size: var(--texto-sm); color: var(--cor-texto-apoio);
+}
+.wais-grade-cards { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+/* ── Captura de e-mail ────────────────────────────────────────────────────────── */
+.wais-captura {
+  display: grid; gap: var(--espaco-4);
+  max-width: 560px; padding: var(--espaco-6);
+  border-radius: var(--raio-lg); background: var(--cor-superficie);
+  border: var(--borda-fina); box-shadow: var(--sombra-2);
+}
+.wais-captura-linha { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
+.wais-captura-linha .fesb-campo { flex: 1 1 240px; padding: var(--espaco-3) var(--espaco-4); font-size: var(--texto-md); }
+.wais-captura-consentimento {
+  display: flex; gap: var(--espaco-2); align-items: flex-start;
+  font-size: var(--texto-sm); color: var(--cor-texto-apoio);
+}
+.wais-captura-consentimento input { margin-top: 0.3em; accent-color: var(--cor-acao); }
+.wais-captura-nota { margin: 0; font-size: var(--texto-xs); color: var(--cor-texto-esmaecido); }
+.wais-captura-mensagem { margin: 0; font-size: var(--texto-sm); font-weight: var(--texto-peso-forte); }
+.wais-captura-mensagem.sucesso { color: var(--cor-sucesso); }
+.wais-captura-mensagem.erro { color: var(--cor-erro); }
+.fesb-campo[aria-invalid="true"] { border-color: var(--cor-erro); }
+
+/* ── Rodapé (usar junto com .wais-vitrine) ────────────────────────────────────── */
+.wais-rodape { padding-block: var(--espaco-7) var(--espaco-5); font-size: var(--texto-sm); }
+.wais-rodape-grade { display: grid; gap: var(--espaco-6); grid-template-columns: 2fr 1fr 1fr; }
+.wais-rodape-titulo {
+  margin: 0 0 var(--espaco-3);
+  font-size: var(--texto-xs); font-weight: var(--texto-peso-forte);
+  letter-spacing: var(--texto-espacamento-rotulo); text-transform: uppercase;
+  color: var(--cor-texto-apoio);
+}
+.wais-rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-2); }
+.wais-rodape a { color: var(--cor-texto); text-decoration: none; }
+.wais-rodape a:hover { color: var(--cor-acao); }
+.wais-rodape-legal {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espaco-3);
+  margin-top: var(--espaco-7); padding-top: var(--espaco-5);
+  border-top: var(--borda-fina); font-size: var(--texto-xs); color: var(--cor-texto-apoio);
+}
+@media (max-width: 720px) {
+  .wais-rodape-grade { grid-template-columns: 1fr; }
+}
