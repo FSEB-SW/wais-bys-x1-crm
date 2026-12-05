@@ -1,0 +1,25 @@
+{
+  "name": "crm-amanda",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Amanda's CRM: a small CRM for a small real estate office (teaching version, fictional data).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "8.4.1"
+  }
+}
