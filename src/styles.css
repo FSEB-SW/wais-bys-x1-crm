@@ -67,3 +67,19 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 .crm-lembrete-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--espaco-3); align-items: end; }
 .crm-lembrete-form .fesb-btn { grid-column: 1 / -1; justify-self: start; }
 @media (max-width: 960px) { .crm-detalhe { grid-template-columns: 1fr; } }
+
+.crm-funil { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--espaco-4); align-items: start; }
+.crm-funil-coluna { display: grid; gap: var(--espaco-3); padding: var(--espaco-3); border-radius: var(--raio-lg); background: var(--cor-superficie-alt); }
+.crm-funil-titulo {
+  display: flex; justify-content: space-between; align-items: center; margin: 0;
+  font-size: var(--texto-sm); font-weight: var(--texto-peso-forte); text-transform: uppercase;
+  letter-spacing: var(--texto-espacamento-rotulo); color: var(--cor-texto-apoio);
+}
+.crm-funil-titulo .fesb-selo { background: var(--cor-superficie); }
+.wais .crm-funil-card { display: grid; gap: var(--espaco-1); padding: var(--espaco-3); text-decoration: none; color: var(--cor-texto); }
+.crm-funil-card:hover { box-shadow: var(--sombra-2); }
+.crm-funil-meta { font-size: var(--texto-xs); color: var(--cor-texto-apoio); }
+@media (max-width: 1100px) { .crm-funil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* CRM é ferramenta de trabalho: usa mais da largura da tela que a página de conteúdo. */
+.wais .wais-container { max-width: 1360px; }
