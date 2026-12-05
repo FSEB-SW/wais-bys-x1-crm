@@ -1,0 +1,121 @@
+/* Layout do CRM. Só tokens semânticos do design system: nenhuma cor solta aqui. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { min-height: 100vh; }
+#root { min-height: 100vh; display: flex; flex-direction: column; }
+
+.crm-principal { flex: 1; padding-block: var(--espaco-6) var(--espaco-8); }
+
+.crm-cabecalho-ferramentas { display: flex; align-items: center; gap: var(--espaco-4); }
+.crm-idioma { display: flex; gap: var(--espaco-1); }
+.crm-idioma .fesb-btn { padding: var(--espaco-1) var(--espaco-2); }
+.crm-idioma .fesb-btn[aria-pressed='true'] { background: var(--cor-acao-suave); color: var(--cor-texto); }
+
+.crm-titulo-linha {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: var(--espaco-4); margin-bottom: var(--espaco-5);
+}
+.crm-titulo-linha .wais-titulo-2 { margin-bottom: var(--espaco-1); }
+.crm-subtitulo { margin: 0; color: var(--cor-texto-apoio); }
+
+.crm-rodape { padding-block: var(--espaco-5); font-size: var(--texto-sm); }
+.crm-rodape-interno { display: flex; flex-wrap: wrap; gap: var(--espaco-4); align-items: center; justify-content: space-between; }
+.crm-rodape-interno span { color: var(--cor-texto-apoio); }
+
+.crm-filtros { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-bottom: var(--espaco-4); }
+.crm-filtros input { flex: 1 1 320px; }
+.crm-filtros select { flex: 0 1 240px; width: auto; }
+
+.wais .crm-tabela-card { padding: 0; overflow: auto; }
+.crm-tabela-card .fesb-tabela td { vertical-align: middle; padding-block: var(--espaco-3); }
+.crm-link-forte { font-weight: var(--texto-peso-forte); text-decoration: none; }
+.crm-link-forte:hover { text-decoration: underline; }
+.crm-esmaecido { color: var(--cor-texto-esmaecido); }
+.crm-vazio { margin: 0; padding: var(--espaco-5); color: var(--cor-texto-apoio); }
+
+.crm-form-pagina { max-width: 880px; }
+.crm-form-pagina .crm-subtitulo { margin-bottom: var(--espaco-5); }
+.crm-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espaco-4) var(--espaco-5); }
+.crm-campo { display: flex; flex-direction: column; gap: var(--espaco-1); }
+.crm-campo-largo { grid-column: 1 / -1; }
+.crm-erro { font-size: var(--texto-xs); font-weight: var(--texto-peso-forte); color: var(--cor-erro); }
+.crm-form-acoes { display: flex; gap: var(--espaco-3); }
+@media (max-width: 720px) { .crm-form { grid-template-columns: 1fr; } }
+input.fesb-campo, select.fesb-campo { height: 40px; }
+
+.crm-voltar { display: inline-block; margin-bottom: var(--espaco-3); font-size: var(--texto-sm); color: var(--cor-texto-apoio); text-decoration: none; }
+.crm-voltar:hover { color: var(--cor-texto); }
+.crm-detalhe { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--espaco-5); align-items: start; }
+.crm-coluna { display: grid; gap: var(--espaco-5); }
+.crm-coluna .fesb-card-titulo { margin-top: 0; }
+.crm-dados { display: grid; grid-template-columns: max-content 1fr; gap: var(--espaco-2) var(--espaco-5); margin: 0 0 var(--espaco-5); }
+.crm-dados dt { font-size: var(--texto-sm); color: var(--cor-texto-apoio); }
+.crm-dados dd { margin: 0; font-weight: var(--texto-peso-medio); }
+.crm-linha-acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: flex-end; }
+.crm-linha-acoes .crm-campo { flex: 1 1 200px; }
+.crm-linha-acoes .fesb-btn { height: 40px; }
+.crm-notas { list-style: none; margin: 0 0 var(--espaco-4); padding: 0; display: grid; gap: var(--espaco-3); }
+.crm-notas li { display: grid; gap: var(--espaco-1); padding-left: var(--espaco-3); border-left: var(--borda-destaque); }
+.crm-nota-quando { font-size: var(--texto-xs); color: var(--cor-texto-apoio); }
+.crm-nota-form { display: grid; gap: var(--espaco-3); justify-items: start; }
+.crm-imovel-resumo { display: grid; gap: var(--espaco-1); justify-items: start; }
+.crm-lembretes-lista { list-style: none; margin: 0 0 var(--espaco-4); padding: 0; display: grid; gap: var(--espaco-2); }
+.crm-lembretes-lista label { display: flex; gap: var(--espaco-2); align-items: center; cursor: pointer; }
+.crm-lembretes-lista input, .crm-lembrete input[type='checkbox'] { accent-color: var(--cor-acao); width: 18px; height: 18px; }
+.crm-feito > label > span { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
+.crm-lembrete-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--espaco-3); align-items: end; }
+.crm-lembrete-form .fesb-btn { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 960px) { .crm-detalhe { grid-template-columns: 1fr; } }
+
+.crm-funil { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--espaco-4); align-items: start; }
+.crm-funil-coluna { display: grid; gap: var(--espaco-3); padding: var(--espaco-3); border-radius: var(--raio-lg); background: var(--cor-superficie-alt); }
+.crm-funil-titulo {
+  display: flex; justify-content: space-between; align-items: center; margin: 0;
+  font-size: var(--texto-sm); font-weight: var(--texto-peso-forte); text-transform: uppercase;
+  letter-spacing: var(--texto-espacamento-rotulo); color: var(--cor-texto-apoio);
+}
+.crm-funil-titulo .fesb-selo { background: var(--cor-superficie); }
+.wais .crm-funil-card { display: grid; gap: var(--espaco-1); padding: var(--espaco-3); text-decoration: none; color: var(--cor-texto); }
+.crm-funil-card:hover { box-shadow: var(--sombra-2); }
+.crm-funil-meta { font-size: var(--texto-xs); color: var(--cor-texto-apoio); }
+@media (max-width: 1100px) { .crm-funil { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* CRM é ferramenta de trabalho: usa mais da largura da tela que a página de conteúdo. */
+.wais .wais-container { max-width: 1360px; }
+
+.crm-imoveis { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.crm-imovel { display: grid; gap: var(--espaco-1); align-content: start; border-top: var(--borda-destaque); }
+.crm-imovel p { margin: 0; }
+.crm-imovel .fesb-card-titulo { margin: var(--espaco-2) 0 0; }
+.crm-imovel-topo { display: flex; justify-content: space-between; align-items: center; }
+.crm-imovel-codigo { font-size: var(--texto-xs); font-weight: var(--texto-peso-forte); letter-spacing: var(--texto-espacamento-rotulo); color: var(--cor-texto-apoio); }
+.crm-imovel-preco { font-size: var(--texto-xl); font-weight: var(--texto-peso-titulo); }
+.crm-imovel-bairro { color: var(--cor-texto-apoio); }
+
+.crm-lembretes { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.crm-lembretes .crm-funil-titulo { margin-bottom: var(--espaco-4); }
+.crm-lembrete {
+  display: grid; grid-template-columns: 18px 160px 96px 1fr auto; gap: var(--espaco-3); align-items: center;
+  padding-block: var(--espaco-2); border-bottom: var(--borda-fina);
+}
+.crm-lembrete:last-child { border-bottom: 0; }
+.crm-lembrete-quando { font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); white-space: nowrap; }
+.crm-lembrete .fesb-selo { justify-self: start; }
+.crm-feito .crm-link-forte, .crm-feito .crm-lembrete-quando { text-decoration: line-through; color: var(--cor-texto-esmaecido); }
+@media (max-width: 960px) { .crm-lembretes { grid-template-columns: 1fr; } }
+.crm-lembretes .crm-lembretes-lista { margin-bottom: 0; }
+
+.crm-eu-sou { display: flex; align-items: center; gap: var(--espaco-2); font-size: var(--texto-sm); font-weight: var(--texto-peso-medio); color: var(--cor-texto-apoio); }
+.crm-eu-sou select.fesb-campo { width: auto; height: 36px; padding-block: 0; }
+.crm-voce { margin-left: var(--espaco-2); }
+
+/* Aviso de versão didática: faixa amarela com texto grafite (7,7:1), logo abaixo do cabeçalho. */
+.crm-aviso { background: var(--cor-destaque); color: var(--cor-texto-sobre-destaque); }
+.crm-aviso-interno { display: flex; align-items: center; gap: var(--espaco-3); min-height: 44px; font-size: var(--texto-md); }
+.crm-aviso-marca {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: var(--raio-pill);
+  background: var(--cor-texto-sobre-destaque); color: var(--cor-destaque);
+  font-weight: var(--texto-peso-display); font-size: var(--texto-sm);
+}

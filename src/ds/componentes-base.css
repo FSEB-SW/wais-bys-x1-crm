@@ -1,0 +1,93 @@
+/* Design system do Win the AI Shift 0.1.0: componentes base. Cópia; não editar aqui. */
+/* fesb-design-system v0.2.0 (31/10/2026)
+   Classes com prefixo fesb- para nao colidir com o CSS legado dos consumidores (ADR-0001, item 6).
+   Componentes construidos so com tokens semanticos de tokens.css. Esqueleto inicial; cada
+   componente entra de fato quando houver uso em duas telas do consumidor (ADR-0001, regra 4). */
+
+/* ── Base ─────────────────────────────────────────────────────────────────────── */
+.fesb {
+  font-family: var(--texto-fonte);
+  font-size: var(--texto-md);
+  letter-spacing: var(--texto-espacamento);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+/* ── Botao ────────────────────────────────────────────────────────────────────── */
+.fesb-btn {
+  display: inline-flex; align-items: center; gap: var(--espaco-2);
+  padding: var(--espaco-2) var(--espaco-3);
+  font: inherit; font-size: var(--texto-sm); font-weight: 600;
+  border: var(--borda-definida); border-radius: var(--raio-md);
+  background: var(--cor-superficie); color: var(--cor-texto);
+  cursor: pointer;
+}
+.fesb-btn:hover { background: var(--cor-superficie-hover); }
+.fesb-btn-primario { background: var(--cor-acao); border-color: var(--cor-acao); color: var(--cor-texto-inverso); }
+.fesb-btn-primario:hover { background: var(--cor-acao-hover); border-color: var(--cor-acao-hover); }
+.fesb-btn-discreto { border-color: transparent; background: transparent; color: var(--cor-acao); }
+.fesb-btn-discreto:hover { background: var(--cor-acao-suave); }
+.fesb-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Campo ────────────────────────────────────────────────────────────────────── */
+.fesb-campo {
+  width: 100%;
+  padding: var(--espaco-2) var(--espaco-3);
+  font: inherit; font-size: var(--texto-sm);
+  border: var(--borda-definida); border-radius: var(--raio-md);
+  background: var(--cor-superficie); color: var(--cor-texto);
+}
+.fesb-campo:focus { outline: none; border-color: var(--cor-acao); box-shadow: 0 0 0 3px var(--cor-acao-suave); }
+.fesb-campo-rotulo { display: block; margin-bottom: var(--espaco-1); font-size: var(--texto-xs); font-weight: 600; color: var(--cor-texto-apoio); text-transform: uppercase; }
+
+/* ── Tabela ───────────────────────────────────────────────────────────────────── */
+.fesb-tabela { width: 100%; border-collapse: collapse; font-size: var(--texto-sm); }
+.fesb-tabela th {
+  position: sticky; top: 0;
+  padding: var(--espaco-2) var(--espaco-3); text-align: left;
+  font-size: var(--texto-xs); font-weight: 600; text-transform: uppercase;
+  color: var(--cor-texto-apoio); background: var(--cor-superficie-alt);
+  border-bottom: var(--borda-definida);
+}
+.fesb-tabela td { padding: var(--espaco-2) var(--espaco-3); border-bottom: var(--borda-fina); vertical-align: top; }
+.fesb-tabela tr:hover td { background: var(--cor-superficie-hover); }
+
+/* ── Card e painel ────────────────────────────────────────────────────────────── */
+.fesb-card {
+  padding: var(--espaco-4);
+  border: var(--borda-fina); border-radius: var(--raio-lg);
+  background: var(--cor-superficie); box-shadow: var(--sombra-1);
+}
+.fesb-card-titulo { font-size: var(--texto-lg); font-weight: 600; margin-bottom: var(--espaco-2); }
+.fesb-painel { background: var(--cor-superficie-alt); border-left: var(--borda-fina); padding: var(--espaco-3); }
+
+/* ── Selo (estado, autonomia, etiqueta) ───────────────────────────────────────── */
+.fesb-selo {
+  display: inline-block; padding: 2px var(--espaco-2);
+  font-size: var(--texto-xs); font-weight: 600; line-height: 1.4;
+  border-radius: var(--raio-pill);
+  background: var(--cor-superficie-alt); color: var(--cor-texto-apoio);
+}
+.fesb-selo-acao    { background: var(--cor-acao-suave); color: var(--cor-acao-hover); }
+.fesb-selo-sucesso { background: color-mix(in srgb, var(--cor-sucesso) 12%, transparent); color: var(--cor-sucesso); }
+.fesb-selo-atencao { background: color-mix(in srgb, var(--cor-atencao) 12%, transparent); color: var(--cor-atencao); }
+.fesb-selo-erro    { background: color-mix(in srgb, var(--cor-erro) 12%, transparent); color: var(--cor-erro); }
+
+/* ── Rail de navegacao (casca, ADR-0005 do sig-app) ───────────────────────────── */
+.fesb-rail {
+  width: var(--casca-rail-largura); flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: var(--espaco-3) 0;
+  background: var(--cor-superficie); border-right: var(--borda-fina);
+}
+.fesb-rail-item {
+  position: relative; width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--raio-md); color: var(--cor-texto-apoio); cursor: pointer;
+}
+.fesb-rail-item:hover { background: var(--cor-superficie-hover); color: var(--cor-texto); }
+.fesb-rail-item.ativo { background: var(--cor-acao-suave); color: var(--cor-acao); }
+.fesb-rail-item.ativo::before {
+  content: ''; position: absolute; left: calc(-1 * (var(--casca-rail-largura) - 44px) / 2); top: 8px; bottom: 8px;
+  width: var(--casca-marcador-ativo); background: var(--cor-acao); border-radius: 0 2px 2px 0;
+}

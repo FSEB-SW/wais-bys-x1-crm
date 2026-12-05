@@ -1,0 +1,188 @@
+/* Design system do Win the AI Shift 0.1.0: camada de tokens. Cópia; não editar aqui. */
+/* fesb-design-system, marca WAIS v0.1.0 (21/11/2026)
+   Win the AI Shift: marca da FESB. Mesma arquitetura da ADR-0001, com a camada de marca trocada
+   (ADR-0003). Substitui o tokens.css da raiz no consumidor da WAIS; os componentes da raiz
+   (componentes.css) e os da marca (marcas/wais/componentes.css) leem só a camada semântica.
+   Contraste verificado por marcas/wais/verificar.mjs (WCAG 2.2 AA). Decisão 29 do projeto WAIS. */
+
+/* Sora, OFL 1.1 (fontes/OFL.txt), fonte variável 100 a 800, hospedada aqui (sem CDN). */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('fontes/sora-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('fontes/sora-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* ── Camada de marca: identidade WAIS (flat, Sora) ───────────────────────────── */
+  --wais-amarelo-500: #F5B700;  /* amarelo da marca: preenchimento, nunca texto sobre claro */
+  --wais-amarelo-600: #E0A600;  /* hover do amarelo sobre fundo claro */
+  --wais-amarelo-400: #FFC933;  /* hover do amarelo sobre grafite */
+  --wais-amarelo-100: #FFF4CC;  /* amarelo suave: item ativo, halo de foco, faixa de aviso */
+
+  --wais-grafite-950: #1E1F22;  /* hover do grafite, fundo mais profundo */
+  --wais-grafite-900: #2B2D31;  /* grafite da marca: texto, ação, vitrine */
+  --wais-grafite-800: #36383D;  /* superfície sobre a vitrine */
+  --wais-grafite-700: #45474D;  /* borda sutil sobre a vitrine */
+
+  --wais-cinza-700: #5C5F66;    /* texto de apoio sobre claro (6,4:1 no branco) */
+  --wais-cinza-600: #6E7178;    /* texto esmaecido sobre claro (4,9:1 no branco) */
+  --wais-cinza-500: #868990;    /* borda de controle (3:1 no branco e no grafite) */
+  --wais-cinza-300: #C4C6CB;    /* texto de apoio sobre grafite */
+  --wais-cinza-200: #E6E7EA;    /* cinza da marca: borda sutil, faixa de seção */
+  --wais-cinza-100: #F4F4F6;    /* superfície alternativa */
+  --wais-branco:    #FFFFFF;
+
+  --wais-verde-700: #1F7A45;    /* sucesso sobre claro */
+  --wais-laranja-700: #A15C07;  /* atenção sobre claro (não compete com o amarelo da marca) */
+  --wais-vermelho-700: #B42318; /* erro sobre claro */
+  --wais-verde-300: #7CC99A;    /* sucesso sobre grafite */
+  --wais-vermelho-300: #FF9D8F; /* erro sobre grafite */
+
+  --wais-fonte: 'Sora', 'Sora Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --wais-fonte-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* ── Camada semântica: cor (mesmos nomes do tokens.css da FESB) ──────────────── */
+  /* A ação padrão é grafite: o amarelo não passa como texto nem como borda sobre o branco
+     (1,8:1). O amarelo entra como destaque, sempre com texto grafite em cima (7,7:1). */
+  --cor-acao:          var(--wais-grafite-900);
+  --cor-acao-hover:    var(--wais-grafite-950);
+  --cor-acao-suave:    var(--wais-amarelo-100);
+
+  --cor-destaque:      var(--wais-amarelo-500);
+  --cor-destaque-hover: var(--wais-amarelo-600);
+  --cor-texto-sobre-destaque: var(--wais-grafite-900);
+
+  --cor-fundo:         var(--wais-branco);
+  --cor-superficie:    var(--wais-branco);
+  --cor-superficie-alt: var(--wais-cinza-100);
+  --cor-superficie-hover: var(--wais-cinza-200);
+  --cor-superficie-marca: var(--wais-cinza-200);   /* faixa de seção no cinza da marca */
+
+  --cor-texto:         var(--wais-grafite-900);
+  --cor-texto-apoio:   var(--wais-cinza-700);
+  --cor-texto-esmaecido: var(--wais-cinza-600);
+  --cor-texto-inverso: var(--wais-branco);
+
+  --cor-borda:         var(--wais-cinza-500);
+  --cor-borda-sutil:   var(--wais-cinza-200);
+  --cor-foco:          var(--wais-grafite-900);
+
+  --cor-sucesso:       var(--wais-verde-700);
+  --cor-atencao:       var(--wais-laranja-700);
+  --cor-erro:          var(--wais-vermelho-700);
+
+  /* Vitrine: bloco escuro (rodapé, captura em destaque, capa). Sem degradê. */
+  --cor-vitrine-fundo: var(--wais-grafite-900);
+  --cor-vitrine-texto: var(--wais-branco);
+  --cor-vitrine-destaque: var(--wais-amarelo-500);
+  --cor-vitrine-apoio: var(--wais-cinza-300);
+  --cor-vitrine-grade: rgba(255, 255, 255, 0.07);
+
+  /* ── Camada semântica: tipografia ─────────────────────────────────────────────── */
+  --texto-fonte:       var(--wais-fonte);
+  --texto-fonte-mono:  var(--wais-fonte-mono);
+  /* Escala de razão próxima de 1,25 sobre 16 px. Em rem para respeitar o tamanho do navegador. */
+  --texto-xs: 0.75rem;    /* 12 px: nota legal, rótulo */
+  --texto-sm: 0.875rem;   /* 14 px: apoio, botão */
+  --texto-md: 1rem;       /* 16 px: corpo */
+  --texto-lg: 1.125rem;   /* 18 px: texto de abertura */
+  --texto-xl: 1.375rem;   /* 22 px: título de cartão */
+  --texto-2xl: 1.75rem;   /* 28 px: título 3 */
+  --texto-3xl: 2.25rem;   /* 36 px: título 2 */
+  --texto-4xl: 3rem;      /* 48 px: título 1 */
+  --texto-5xl: 4rem;      /* 64 px: vitrine e capa */
+  --texto-espacamento: 0;
+  --texto-espacamento-titulo: -0.02em;
+  --texto-espacamento-rotulo: 0.08em;
+  --texto-altura-linha: 1.6;
+  --texto-altura-linha-titulo: 1.15;
+  --texto-peso-normal: 400;
+  --texto-peso-medio: 500;
+  --texto-peso-forte: 600;
+  --texto-peso-titulo: 700;
+  --texto-peso-display: 800;
+
+  /* ── Camada semântica: espaço, raio, borda, sombra, largura ───────────────────── */
+  --espaco-1: 4px;
+  --espaco-2: 8px;
+  --espaco-3: 12px;
+  --espaco-4: 16px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 48px;
+  --espaco-8: 64px;
+  --espaco-9: 96px;
+
+  --raio-sm: 6px;
+  --raio-md: 10px;
+  --raio-lg: 16px;
+  --raio-pill: 999px;
+
+  --borda-fina: 1px solid var(--cor-borda-sutil);
+  --borda-definida: 1px solid var(--cor-borda);
+  --borda-destaque: 4px solid var(--cor-destaque);
+
+  --sombra-1: 0 1px 2px rgba(43, 45, 49, 0.08);
+  --sombra-2: 0 4px 12px rgba(43, 45, 49, 0.12);
+  --sombra-3: 0 12px 32px rgba(43, 45, 49, 0.16);
+
+  --largura-conteudo: 1120px;
+  --largura-texto: 68ch;
+
+  /* Casca da plataforma: mesmos valores da FESB, para .fesb-rail funcionar na área do aluno. */
+  --casca-rail-largura: 64px;
+  --casca-painel-largura: 212px;
+  --casca-marcador-ativo: 3px;
+}
+
+/* ── Escopo escuro: bloco sobre o grafite ──────────────────────────────────────────
+   Redefine a camada semântica dentro do bloco; os componentes não mudam. As bordas compostas
+   são redeclaradas porque a variável resolve onde é declarada. Sobre o grafite o amarelo vira
+   a ação (7,7:1) e o texto em cima dele é grafite. */
+.wais-vitrine {
+  --cor-acao:          var(--wais-amarelo-500);
+  --cor-acao-hover:    var(--wais-amarelo-400);
+  --cor-acao-suave:    var(--wais-grafite-800);
+  --cor-destaque-hover: var(--wais-amarelo-400);
+
+  --cor-fundo:         var(--wais-grafite-900);
+  --cor-superficie:    var(--wais-grafite-800);
+  --cor-superficie-alt: var(--wais-grafite-950);
+  --cor-superficie-hover: var(--wais-grafite-700);
+  --cor-superficie-marca: var(--wais-grafite-950);
+
+  --cor-texto:         var(--wais-branco);
+  --cor-texto-apoio:   var(--wais-cinza-300);
+  --cor-texto-esmaecido: var(--wais-cinza-300);
+  --cor-texto-inverso: var(--wais-grafite-900);
+
+  --cor-borda:         var(--wais-cinza-500);
+  --cor-borda-sutil:   var(--wais-grafite-700);
+  --cor-foco:          var(--wais-amarelo-500);
+
+  --cor-sucesso:       var(--wais-verde-300);
+  --cor-atencao:       var(--wais-amarelo-400);
+  --cor-erro:          var(--wais-vermelho-300);
+
+  --borda-fina: 1px solid var(--cor-borda-sutil);
+  --borda-definida: 1px solid var(--cor-borda);
+  --borda-destaque: 4px solid var(--cor-destaque);
+
+  --sombra-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --sombra-2: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sombra-3: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+}
