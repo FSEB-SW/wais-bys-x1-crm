@@ -78,3 +78,14 @@ test('imóveis mostram situação e preço na moeda do idioma', async ({ page })
   await page.getByRole('button', { name: 'PT' }).click();
   await expect(listings.locator('article').first()).toContainText('R$');
 });
+
+test('lead sem retorno há 2 dias aparece em destaque e sai depois do contato', async ({ page }) => {
+  await open(page, 'en', 'leads');
+  const row = page.getByTestId('lead-table').locator('tr', { hasText: 'Gabriel Matos' });
+  await expect(row.getByTestId('no-call-back')).toHaveText('No call back · 6 days');
+
+  await row.getByRole('link', { name: 'Gabriel Matos' }).click();
+  await page.getByRole('button', { name: 'Log a contact today' }).click();
+  await page.getByRole('link', { name: 'Leads', exact: true }).click();
+  await expect(row.getByTestId('no-call-back')).toHaveCount(0);
+});
