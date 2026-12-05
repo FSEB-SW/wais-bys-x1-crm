@@ -3,6 +3,7 @@ import { Footer } from './components/Footer.tsx';
 import { LeadDetail } from './pages/LeadDetail.tsx';
 import { LeadForm } from './pages/LeadForm.tsx';
 import { Leads } from './pages/Leads.tsx';
+import { Listings } from './pages/Listings.tsx';
 import { Pipeline } from './pages/Pipeline.tsx';
 import { useRoute } from './router.ts';
 
@@ -12,6 +13,8 @@ function Page({ route }: { route: string[] }) {
       if (route[1] === 'new') return <LeadForm />;
       if (route[1]) return <LeadDetail id={Number(route[1])} />;
       return <Leads />;
+    case 'listings':
+      return <Listings />;
     default:
       return <Pipeline />;
   }
