@@ -83,3 +83,12 @@ input.fesb-campo, select.fesb-campo { height: 40px; }
 
 /* CRM é ferramenta de trabalho: usa mais da largura da tela que a página de conteúdo. */
 .wais .wais-container { max-width: 1360px; }
+
+.crm-imoveis { display: grid; gap: var(--espaco-5); grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.crm-imovel { display: grid; gap: var(--espaco-1); align-content: start; border-top: var(--borda-destaque); }
+.crm-imovel p { margin: 0; }
+.crm-imovel .fesb-card-titulo { margin: var(--espaco-2) 0 0; }
+.crm-imovel-topo { display: flex; justify-content: space-between; align-items: center; }
+.crm-imovel-codigo { font-size: var(--texto-xs); font-weight: var(--texto-peso-forte); letter-spacing: var(--texto-espacamento-rotulo); color: var(--cor-texto-apoio); }
+.crm-imovel-preco { font-size: var(--texto-xl); font-weight: var(--texto-peso-titulo); }
+.crm-imovel-bairro { color: var(--cor-texto-apoio); }
