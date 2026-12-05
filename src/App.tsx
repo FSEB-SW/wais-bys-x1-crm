@@ -1,5 +1,6 @@
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
+import { Warning } from './components/Warning.tsx';
 import { LeadDetail } from './pages/LeadDetail.tsx';
 import { LeadForm } from './pages/LeadForm.tsx';
 import { Leads } from './pages/Leads.tsx';
@@ -32,6 +33,7 @@ export function App() {
   return (
     <>
       <Header section={section} />
+      <Warning />
       <main className="crm-principal">
         <div className="wais-container">
           <Page route={route} />
