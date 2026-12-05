@@ -21,3 +21,14 @@ body { min-height: 100vh; }
 .crm-rodape { padding-block: var(--espaco-5); font-size: var(--texto-sm); }
 .crm-rodape-interno { display: flex; flex-wrap: wrap; gap: var(--espaco-4); align-items: center; justify-content: space-between; }
 .crm-rodape-interno span { color: var(--cor-texto-apoio); }
+
+.crm-filtros { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-bottom: var(--espaco-4); }
+.crm-filtros input { flex: 1 1 320px; }
+.crm-filtros select { flex: 0 1 240px; width: auto; }
+
+.wais .crm-tabela-card { padding: 0; overflow: auto; }
+.crm-tabela-card .fesb-tabela td { vertical-align: middle; padding-block: var(--espaco-3); }
+.crm-link-forte { font-weight: var(--texto-peso-forte); text-decoration: none; }
+.crm-link-forte:hover { text-decoration: underline; }
+.crm-esmaecido { color: var(--cor-texto-esmaecido); }
+.crm-vazio { margin: 0; padding: var(--espaco-5); color: var(--cor-texto-apoio); }
