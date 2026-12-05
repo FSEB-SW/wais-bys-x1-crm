@@ -7,11 +7,13 @@ import { Listings } from './pages/Listings.tsx';
 import { Pipeline } from './pages/Pipeline.tsx';
 import { Reminders } from './pages/Reminders.tsx';
 import { useRoute } from './router.ts';
+import { isAgent, useWho } from './whoami.ts';
 
 function Page({ route }: { route: string[] }) {
+  const who = useWho();
   switch (route[0]) {
     case 'leads':
-      if (route[1] === 'new') return <LeadForm />;
+      if (route[1] === 'new') return <LeadForm defaultAgent={isAgent(who) ? who : 'a'} />;
       if (route[1]) return <LeadDetail id={Number(route[1])} />;
       return <Leads />;
     case 'listings':
