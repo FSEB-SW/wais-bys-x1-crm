@@ -27,6 +27,13 @@ Teaching version: fictional data only, runs on one computer.
 - Sample data is fictional: phones `555-01xx`, emails `@example.com`.
 - Routes use the hash: `#/pipeline`, `#/leads`, `#/leads/new`, `#/leads/:id`, `#/listings`, `#/reminders`.
 
+## Decisions and terms
+
+Read these before any change. A decision only changes through a pull request that edits its file.
+
+- Decisions, each with the reason why: @docs/decisions.md
+- Glossary: @docs/glossary.md
+
 ## Workflow
 
 - Every change goes through a pull request; nobody edits `main` directly.
