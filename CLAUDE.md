@@ -1,39 +1,46 @@
-# Amanda's CRM
+# CRM da Amanda
 
-Small CRM for a real estate office with five agents, one boss and a sales assistant (Amanda).
-Teaching version: fictional data only, runs on one computer.
+CRM pequeno para uma imobiliária com cinco corretoras, um chefe e uma assistente comercial (a Amanda).
+Versão didática: só dados fictícios, roda num computador só.
 
-## Commands
+## Comandos
 
-- `npm install`: install dependencies
-- `npm run dev`: run locally at http://localhost:5173
-- `npm run build`: type check and build to `dist/`
-- `npm run verificar`: types, lint and the design system color check
-- `npm run e2e`: end-to-end tests (Playwright)
+- `npm install`: instala as dependências
+- `npm run dev`: roda local em http://localhost:5173
+- `npm run build`: confere os tipos e gera o build em `dist/`
+- `npm run verificar`: tipos, lint e a checagem de cores do design system
+- `npm run e2e`: testes de ponta a ponta (Playwright)
 
-## Structure
+## Estrutura
 
-- `src/pages/`: one file per screen (Pipeline, Leads, LeadForm, LeadDetail, Listings, Reminders)
-- `src/data/`: types, sample data (`seed.ts`) and the store, saved in the browser (localStorage)
-- `src/i18n.tsx`: every text on screen, in English and Portuguese
-- `src/whoami.ts`: the "I am" selector
-- `src/ds/`: copy of the Win the AI Shift design system; do not edit it here
-- `src/styles.css`: layout of the CRM
+- `src/pages/`: um arquivo por tela (Pipeline, Leads, LeadForm, LeadDetail, Listings, Reminders)
+- `src/data/`: tipos, dados de exemplo (`seed.ts`) e o armazenamento, que fica no navegador (localStorage)
+- `src/i18n.tsx`: todo texto da tela, em inglês e em português
+- `src/whoami.ts`: o seletor "Eu sou"
+- `src/ds/`: cópia do design system do Win the AI Shift; não mexa nela aqui
+- `src/styles.css`: o layout do CRM
 
-## Conventions
+## Convenções
 
-- Every visible text goes through `t()`, with the key in both languages.
-- Colors and fonts only from the design system tokens (`var(--cor-*)`, `var(--texto-*)`); no hex values.
-- Sample data is fictional: phones `555-01xx`, emails `@example.com`.
-- Routes use the hash: `#/pipeline`, `#/leads`, `#/leads/new`, `#/leads/:id`, `#/listings`, `#/reminders`.
+- Todo texto que aparece na tela passa por `t()`, com a chave nos dois idiomas.
+- Cores e fontes só dos tokens do design system (`var(--cor-*)`, `var(--texto-*)`); nada de hexadecimal.
+- Os dados de exemplo são fictícios: telefones `555-01xx`, e-mails `@example.com`.
+- As rotas usam o hash: `#/pipeline`, `#/leads`, `#/leads/new`, `#/leads/:id`, `#/listings`, `#/reminders`.
 
-## Workflow
+## Decisões e termos
 
-- Every change goes through a pull request; nobody edits `main` directly.
-- One change per branch. The pull request summary says what changes in plain words, in English and Portuguese (`.github/pull_request_template.md`).
-- The checks (types, lint, colors, e2e) must be green before merging.
+Leia antes de qualquer mudança. Decisão só muda por pull request que edita o arquivo dela.
 
-## Limits of this version
+- Decisões, cada uma com o porquê: @docs/decisions.md
+- Glossário: @docs/glossary.md
 
-- No login. "I am" is not authentication: anyone picks any profile, and everyone sees every lead.
-- Data lives only in this browser. Nothing is shared between computers, and nothing is backed up.
+## Como a gente trabalha
+
+- Toda mudança passa por pull request; ninguém mexe direto na `main`.
+- Uma mudança por branch. O resumo do pull request diz o que muda em palavras simples, em inglês e em português (`.github/pull_request_template.md`).
+- As checagens (tipos, lint, cores, e2e) precisam estar verdes antes do merge.
+
+## Limites desta versão
+
+- Sem login. "Eu sou" não é autenticação: qualquer pessoa escolhe qualquer perfil, e todo mundo vê todos os leads.
+- Os dados ficam só neste navegador. Nada é compartilhado entre computadores, e não tem backup de nada.
